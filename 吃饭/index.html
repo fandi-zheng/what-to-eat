@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="下顿吃什么？选好偏好，让命运替你做决定。">
+<title>下顿吃什么</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* ===== RESET ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  /* ===== TOKENS ===== */
+  :root {
+    --brand:       #C85B2A;
+    --brand-deep:  #8B3A16;
+    --brand-light: #FDF0E8;
+    --brand-mid:   #E8875A;
+    --brand-border:#E8C4A8;
+    --ink:         #1A1210;
+    --ink-2:       #4A3728;
+    --ink-3:       #8C7060;
+    --paper:       #FFFCF8;
+    --paper-2:     #F7F0E8;
+    --paper-3:     #EDE3D6;
+    --line:        rgba(90,60,30,0.12);
+    --line-2:      rgba(90,60,30,0.22);
+    --r-sm:        8px;
+    --r-md:        14px;
+    --r-lg:        20px;
+    --r-xl:        28px;
+    --sans:        'Noto Sans SC', sans-serif;
+    --serif:       'Noto Serif SC', serif;
+    --trans:       0.2s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* ===== BASE ===== */
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ===== BACKGROUND TEXTURE ===== */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(200,91,42,0.06) 0%, transparent 50%),
+      radial-gradient(circle at 85% 75%, rgba(200,91,42,0.04) 0%, transparent 45%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== LAYOUT ===== */
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    text-align: center;
+    padding: 56px 0 40px;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: var(--brand);
+    border: 1px solid var(--brand-border);
+    background: var(--brand-light);
+    padding: 5px 16px;
+    border-radius: 40px;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+  .hero-badge-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--brand);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(38px, 10vw, 56px);
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 6px;
+    line-height: 1.1;
+    margin-bottom: 14px;
+  }
+  .hero-title span {
+    color: var(--brand);
+  }
+  .hero-sub {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--ink-3);
+    letter-spacing: 2px;
+  }
+
+  /* ===== DIVIDER ===== */
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 32px 0;
+  }
+  .ornament-line {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+  .ornament-icon {
+    width: 24px; height: 24px;
+    border: 1px solid var(--brand-border);
+    border-radius: 50%;
+    background: var(--brand-light);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .ornament-icon svg { width: 10px; height: 10px; }
+
+  /* ===== SECTION ===== */
+  .section { margin-bottom: 28px; }
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .section-num {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 11px;
+    font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    letter-spacing: 0;
+  }
+  .section-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-2);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ===== PEOPLE CARDS ===== */
+  .people-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .p-card {
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-lg);
+    padding: 18px 10px 16px;
+    text-align: center;
+    cursor: pointer;
+    background: #fff;
+    transition: var(--trans);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .p-card:hover {
+    border-color: var(--brand-mid);
+    background: var(--brand-light);
+    transform: translateY(-1px);
+  }
+  .p-card.active {
+    border-color: var(--brand);
+    background: var(--brand-light);
+    box-shadow: 0 0 0 2px var(--brand);
+  }
+  .p-card-icon {
+    font-size: 24px;
+    line-height: 1;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .p-card-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .p-card.active .p-card-name { color: var(--brand-deep); }
+  .p-card-sub {
+    font-size: 11px;
+    color: var(--ink-3);
+    font-weight: 300;
+  }
+  .p-card.active .p-card-sub { color: var(--brand); }
+
+  /* ===== TAGS ===== */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tag {
+    padding: 7px 16px;
+    border-radius: 40px;
+    border: 1px solid var(--line-2);
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-2);
+    cursor: pointer;
+    background: #fff;
+    transition: var(--trans);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    letter-spacing: 0.3px;
+  }
+  .tag:hover {
+    border-color: var(--brand-mid);
+    color: var(--brand-deep);
+    background: var(--brand-light);
+  }
+  .tag.active {
+    background: var(--brand);
+    color: #fff;
+    border-color: var(--brand);
+    font-weight: 500;
+  }
+
+  /* ===== COUNTER BAR ===== */
+  .counter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    margin-bottom: 20px;
+  }
+  .counter-bar-left {
+    font-size: 12px;
+    color: var(--ink-3);
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+  .counter-pill {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--brand-deep);
+    background: var(--brand-light);
+    border: 1px solid var(--brand-border);
+    padding: 3px 14px;
+    border-radius: 40px;
+  }
+
+  /* ===== RESULT ZONE ===== */
+  .result-zone {
+    background: #fff;
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-xl);
+    overflow: hidden;
+  }
+
+  /* Slot machine */
+  .slot-wrap {
+    padding: 32px 24px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .slot-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .slot-frame {
+    width: 100%;
+    max-width: 340px;
+    height: 80px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--line-2);
+    background: var(--paper);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .slot-frame::before, .slot-frame::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    height: 22px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .slot-frame::before { top: 0; background: linear-gradient(to bottom, var(--paper), transparent); }
+  .slot-frame::after  { bottom: 0; background: linear-gradient(to top, var(--paper), transparent); }
+  .slot-text {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 3px;
+    text-align: center;
+    padding: 0 16px;
+    line-height: 80px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .slot-placeholder {
+    font-family: var(--sans);
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--paper-3);
+    letter-spacing: 8px;
+  }
+
+  /* Result card */
+  .result-reveal {
+    padding: 24px;
+    text-align: center;
+    display: none;
+    animation: fadeUp 0.35s ease both;
+  }
+  .result-reveal.show { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .result-eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--brand);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .result-name {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .result-desc {
+    font-size: 14px;
+    color: var(--ink-3);
+    font-weight: 300;
+    margin-bottom: 12px;
+  }
+  .result-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--brand-deep);
+    background: var(--brand-light);
+    border: 1px solid var(--brand-border);
+    padding: 4px 14px;
+    border-radius: 40px;
+    letter-spacing: 1px;
+  }
+
+  /* Buttons */
+  .btn-area {
+    padding: 20px 24px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .btn-start {
+    width: 100%;
+    max-width: 340px;
+    padding: 16px;
+    border-radius: var(--r-md);
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    border: none;
+    cursor: pointer;
+    transition: var(--trans);
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-start::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0);
+    transition: background 0.15s;
+  }
+  .btn-start:hover { background: var(--brand); }
+  .btn-start:active { transform: scale(0.98); }
+  .btn-again {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-3);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    display: none;
+    letter-spacing: 0.5px;
+    transition: color var(--trans);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--line-2);
+  }
+  .btn-again:hover { color: var(--brand); text-decoration-color: var(--brand); }
+  .btn-again.show { display: block; }
+
+  .empty-tip {
+    font-size: 12px;
+    color: var(--brand);
+    text-align: center;
+    min-height: 18px;
+    padding: 0 16px;
+    font-weight: 300;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    padding: 36px 0 0;
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--ink-3);
+    letter-spacing: 1px;
+    line-height: 2;
+  }
+  .footer a {
+    color: var(--brand);
+    text-decoration: none;
+  }
+  .footer-divider {
+    margin: 0 8px;
+    opacity: 0.4;
+  }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 480px) {
+    .hero { padding: 40px 0 32px; }
+    .hero-title { letter-spacing: 4px; }
+    .p-card { padding: 14px 8px 12px; border-radius: var(--r-md); }
+    .p-card-icon { font-size: 20px; }
+    .p-card-name { font-size: 13px; }
+    .slot-text { font-size: 22px; letter-spacing: 2px; }
+    .result-name { font-size: 26px; }
+    .btn-start { font-size: 14px; letter-spacing: 2px; }
+    .result-zone { border-radius: var(--r-lg); }
+  }
+
+  /* ===== DARK MODE ===== */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink:         #F5EEE6;
+      --ink-2:       #C8B49A;
+      --ink-3:       #8C7A68;
+      --paper:       #1A1410;
+      --paper-2:     #221C16;
+      --paper-3:     #2E251D;
+      --line:        rgba(200,160,100,0.12);
+      --line-2:      rgba(200,160,100,0.20);
+      --brand-light: rgba(200,91,42,0.15);
+      --brand-border:rgba(200,91,42,0.35);
+    }
+    body::before {
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(200,91,42,0.08) 0%, transparent 50%),
+        radial-gradient(circle at 85% 75%, rgba(200,91,42,0.05) 0%, transparent 45%);
+    }
+    .p-card { background: var(--paper-2); }
+    .p-card:hover { background: var(--brand-light); }
+    .p-card.active { background: var(--brand-light); }
+    .tag { background: var(--paper-2); }
+    .tag:hover { background: var(--brand-light); }
+    .result-zone { background: var(--paper-2); border-color: var(--line-2); }
+    .slot-frame { background: var(--paper-3); }
+    .slot-frame::before { background: linear-gradient(to bottom, var(--paper-3), transparent); }
+    .slot-frame::after  { background: linear-gradient(to top, var(--paper-3), transparent); }
+    .btn-start { background: var(--paper-3); color: var(--ink); border: 1px solid var(--line-2); }
+    .btn-start:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .counter-bar { background: var(--paper-2); }
+    .result-reveal { background: var(--paper-2); }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      今日选食助手
+      <span class="hero-badge-dot"></span>
+    </div>
+    <h1 class="hero-title">下顿<span>吃</span>什么</h1>
+    <p class="hero-sub">选好偏好，让命运替你做决定</p>
+  </header>
+
+  <!-- ORNAMENT -->
+  <div class="ornament">
+    <div class="ornament-line"></div>
+    <div class="ornament-icon">
+      <svg viewBox="0 0 10 10" fill="none" stroke="#C85B2A" stroke-width="1.2">
+        <path d="M5 1 L9 5 L5 9 L1 5 Z"/>
+      </svg>
+    </div>
+    <div class="ornament-line"></div>
+  </div>
+
+  <!-- STEP 1: PEOPLE -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">1</div>
+      <span class="section-label">用餐人数</span>
+    </div>
+    <div class="people-grid">
+      <div class="p-card" data-key="solo" onclick="setPeople(this)">
+        <span class="p-card-icon">🍜</span>
+        <div class="p-card-name">1人</div>
+        <div class="p-card-sub">独自用餐</div>
+      </div>
+      <div class="p-card" data-key="small" onclick="setPeople(this)">
+        <span class="p-card-icon">🍲</span>
+        <div class="p-card-name">2—4人</div>
+        <div class="p-card-sub">小聚用餐</div>
+      </div>
+      <div class="p-card" data-key="group" onclick="setPeople(this)">
+        <span class="p-card-icon">🎉</span>
+        <div class="p-card-name">5人以上</div>
+        <div class="p-card-sub">聚会大餐</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2: PREFS -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">2</div>
+      <span class="section-label">口味偏好（可多选）</span>
+    </div>
+    <div class="tags">
+      <div class="tag" data-key="diet"       onclick="toggleTag(this)">我在减肥</div>
+      <div class="tag" data-key="luxury"     onclick="toggleTag(this)">我想吃点好的</div>
+      <div class="tag" data-key="no_cilantro"onclick="toggleTag(this)">不吃香菜</div>
+      <div class="tag" data-key="spicy"      onclick="toggleTag(this)">无辣不欢</div>
+      <div class="tag" data-key="no_spicy"   onclick="toggleTag(this)">不吃辣椒</div>
+      <div class="tag" data-key="no_garlic"  onclick="toggleTag(this)">不吃葱姜蒜</div>
+      <div class="tag" data-key="heavy"      onclick="toggleTag(this)">想吃重口</div>
+      <div class="tag" data-key="light"      onclick="toggleTag(this)">想吃清淡</div>
+      <div class="tag" data-key="chinese"    onclick="toggleTag(this)">想吃中餐</div>
+      <div class="tag" data-key="western"    onclick="toggleTag(this)">想吃西餐</div>
+    </div>
+  </section>
+
+  <!-- ORNAMENT -->
+  <div class="ornament">
+    <div class="ornament-line"></div>
+    <div class="ornament-icon">
+      <svg viewBox="0 0 10 10" fill="none" stroke="#C85B2A" stroke-width="1.2">
+        <circle cx="5" cy="5" r="3.5"/>
+        <circle cx="5" cy="5" r="1"/>
+      </svg>
+    </div>
+    <div class="ornament-line"></div>
+  </div>
+
+  <!-- STEP 3: RESULT -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">3</div>
+      <span class="section-label">抽签结果</span>
+    </div>
+
+    <div class="counter-bar">
+      <span class="counter-bar-left">当前可选食物</span>
+      <span class="counter-pill" id="pool-count">— 种</span>
+    </div>
+
+    <div class="result-zone">
+      <!-- slot -->
+      <div class="slot-wrap">
+        <div class="slot-label">转动命运之轮</div>
+        <div class="slot-frame">
+          <div class="slot-text" id="slot-text"><span class="slot-placeholder">· · ·</span></div>
+        </div>
+      </div>
+
+      <!-- reveal -->
+      <div class="result-reveal" id="result-reveal">
+        <div class="result-eyebrow">今天就吃</div>
+        <div class="result-name"  id="rc-name"></div>
+        <div class="result-desc"  id="rc-desc"></div>
+        <div class="result-badge" id="rc-badge"></div>
+      </div>
+
+      <!-- buttons -->
+      <div class="btn-area">
+        <button class="btn-start" onclick="startRoll()">开始选择</button>
+        <button class="btn-again" id="btn-again" onclick="startRoll()">不满意？再抽一次</button>
+        <div class="empty-tip" id="empty-tip"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    共收录 <strong id="total-count" style="color:var(--brand);font-weight:500"></strong> 种食物
+    <span class="footer-divider">·</span>
+    让选择变简单
+    <br>
+    <span style="opacity:0.6">祝福出品 · 必是精品</span>
+  </footer>
+
+</div><!-- /page -->
+
+<script>
+/* ===================================================
+   FOOD DATABASE
+=================================================== */
+const F = [
+  /* ---- 食堂盖饭 / 快餐 ---- */
+  {n:"红烧肉盖饭",       spicy:false,cilantro:false,garlic:true, cal:"高",type:"chinese",people:["solo"],         desc:"浓油赤酱，一碗满足",    badge:"食堂"},
+  {n:"土豆牛肉盖饭",     spicy:false,cilantro:false,garlic:true, cal:"中",type:"chinese",people:["solo"],         desc:"软烂土豆，牛肉鲜香",    badge:"食堂"},
+  {n:"番茄鸡蛋盖饭",     spicy:false,cilantro:false,garlic:false,cal:"低",type:"chinese",people:["solo"],         desc:"百吃不厌的永恒经典",    badge:"食堂"},
+  {n:"青椒肉丝盖饭",     spicy:false,cilantro:false,garlic:true, cal:"中",type:"chinese",people:["solo"],         desc:"下饭神搭，清脆爽口",    badge:"食堂"},
+  {n:"宫保鸡丁盖饭",     spicy:true, cilantro:false,garlic:true, cal:"中",type:"chinese",people:["solo"],         desc:"酸甜微辣，花生酥脆",    badge:"食堂"},
+  {n:"鱼香肉丝盖饭",     spicy:true, cilantro:false,garlic:true, cal:"中",type:"chinese",people:["solo"],         desc:"酸甜辣咸集一身",        badge:"食堂"},
+  {n:"香菇滑鸡饭",       spicy:false,cilantro:false,garlic:true, cal:"中",type:"chinese",people:["solo"],         desc:"鸡肉滑嫩，菇香浓郁",    badge:"食堂"},
+  {n:"黑椒鸡排饭",       spicy:false,cilantro:false,garlic:false,cal:"高",type:"chinese",people:["solo"],         desc:"黑椒焦香，鸡排嫩滑",    badge:"快餐"},
+  {n:"照烧鸡腿饭",       spicy:false,cilantro:false,garlic:false,cal:"高",type:"chinese",people:["solo"],         desc:"甜酱鸡腿，日式下饭",    badge:"快餐"},
+  {n:"卤肉饭",           spicy:false,cilantro:true, garlic:false,cal:"高",type:"chinese",people:["solo"],         desc:"台式卤肉，肥瘦均匀",    badge:"快餐"},
+  {n:"黄焖鸡米饭",       spicy:false,cilantro:false,garlic:true, cal:"高",type:"chinese",people:["solo"],         desc:"鸡肉软烂，汤汁鲜美",    badge:"快餐"},
+  {n:"煲仔饭",           spicy:false,cilantro:false,garlic:true, cal:"高",type:"chinese",people:["solo"],         desc:"锅巴香脆，腊味飘香",    badge:"粤式"},
+  /* ---- 面食粉面 ---- */
+  {n:"麻辣香锅（食堂版）",spicy:true,cilantro:false,garlic:true, cal:"中",type:"chinese",people:["solo"],         desc:"自选食材，麻辣过瘾",    badge:"小吃"},
+  {n:"麻辣烫",           spicy:true, cilantro:true, garlic:true, cal:"中",type:"chinese",people:["solo"],         desc:"一个人的小火锅",        badge:"小吃"},
+  {n:"冒菜",             spicy:true, cilantro:true, garlic:true, cal:"中",type:"chinese",people:["solo"],         desc:"一个人的麻辣江湖",      badge:"小吃"},
+  {n:"砂锅米线",         spicy:true, cilantro:true, garlic:true, cal:"中",type:"chinese",people:["solo"],         desc:"热气腾腾，酸辣鲜香",    badge:"面食"},
+  {n:"酸辣粉",           spicy:true, cilantro:true, garlic:true, cal:"中",type:"chinese",people:["solo"],         desc:"粉丝Q弹，酸辣劲爽",     badge:"面食"},
+  {n:"牛肉拉面",         spicy:false,cilantro:true, garlic:true, cal:"中",type:"chinese",people:["solo"],         desc:"牛骨汤浓，面条劲道",    badge:"面食"},
+  {n:"刀削面",           spicy:false,cilantro:true, garlic:true, cal:"中",type:"chinese",people:["solo"],         desc:"刀工面片，越嚼越香",    badge:"面食"},
+  {n:"炸酱面",           spicy:false,cilantro:false,garlic:true, cal:"高",type:"chinese",people:["solo"],         desc:"酱香浓郁，老北京味道",  badge:"北京"},
+  {n:"热干面",           spicy:false,cilantro:true, garlic:false,cal:"中",type:"chinese",people:["solo"],         desc:"芝麻酱香，武汉早餐魂",  badge:"武汉"},
+  {n:"拌面",             spicy:false,cilantro:false,garlic:false,cal:"中",type:"chinese",people:["solo"],         desc:"花生酱拌，简单满足",    badge:"面食"},
+  {n:"螺蛳粉",           spicy:true, cilantro:true, garlic:false,cal:"中",type:"chinese",people:["solo"],         desc:"臭香交织，上瘾神物",    badge:"广西"},
+  {n:"桂林米粉",         spicy:false,cilantro:true, garlic:true, cal:"中",type:"chinese",people:["solo"],         desc:"卤水汤底，滑嫩爽口",    badge:"广西"},
+  {n:"重庆小面",         spicy:true, cilantro:true, garlic:true, cal:"中",type:"chinese",people:["solo"],         desc:"麻辣鲜香，重庆早餐",    badge:"重庆"},
+  {n:"牛肉面",           spicy:false,cilantro:true, garlic:true, cal:"中",type:"chinese",people:["solo"],         desc:"牛骨汤清香，面条劲道",  badge:"面食"},
+  {n:"云吞面",           spicy:false,cilantro:false,garlic:true, cal:"中",type:"chinese",people:["solo"],         desc:"虾肉云吞，汤鲜面爽",    badge:"粤式"},
+  /* ---- 炒饭 ---- */
+  {n:"鸡蛋炒饭",         spicy:false,cilantro:false,garlic:false,cal:"中",type:"chinese",people:["solo"],         desc:"简单快手，永远的神",    badge:"食堂"},
+  {n:"扬州炒饭",         spicy:false,cilantro:false,garlic:false,cal:"中",type:"chinese",people:["solo"],         desc:"粒粒分明，鲜香可口",    badge:"食堂"},
+  {n:"腊肠炒饭",         spicy:false,cilantro:false,garlic:false,cal:"高",type:"chinese",people:["solo"],         desc:"腊香浓郁，镬气十足",    badge:"食堂"},
+  {n:"泡菜炒饭",         spicy:true, cilantro:false,garlic:false,cal:"中",type:"chinese",people:["solo"],         desc:"酸辣下饭，韩风满满",    badge:"食堂"},
+  {n:"蛋炒面",           spicy:false,cilantro:false,garlic:false,cal:"中",type:"chinese",people:["solo"],         desc:"简单鲜香，宵夜首选",    badge:"食堂"},
+  /* ---- 饺子包点 ---- */
+  {n:"馄饨",             spicy:false,cilantro:false,garlic:true, cal:"中",type:"chinese",people:["solo"],         desc:"皮薄馅香，汤清鲜美",    badge:"小吃"},
+  {n:"水饺",             spicy:false,cilantro:false,garlic:true, cal:"中",type:"chinese",people:["solo"],         desc:"百搭馅料，一碗暖胃",    badge:"小吃"},
+  {n:"蒸饺",             spicy:false,cilantro:false,garlic:true, cal:"中",type:"chinese",people:["solo"],         desc:"皮透馅鲜，清蒸健康",    badge:"小吃"},
+  {n:"锅贴",             spicy:false,cilantro:false,garlic:true, cal:"中",type:"chinese",people:["solo"],         desc:"底脆皮韧，肉汁四溢",    badge:"小吃"},
+  {n:"小笼包",           spicy:false,cilantro:false,garlic:true, cal:"中",type:"chinese",people:["solo"],         desc:"汤汁爆浆，皮薄馅鲜",    badge:"上海"},
+  {n:"生煎包",           spicy:false,cilantro:false,garlic:true, cal:"中",type:"chinese",people:["solo"],         desc:"底部焦脆，汤汁爆浆",    badge:"上海"},
+  /* ---- 早餐街头 ---- */
+  {n:"煎饼果子",         spicy:false,cilantro:true, garlic:false,cal:"中",type:"chinese",people:["solo"],         desc:"天津名小吃，薄脆香",    badge:"早餐"},
+  {n:"手抓饼",           spicy:false,cilantro:false,garlic:false,cal:"高",type:"chinese",people:["solo"],         desc:"层层酥脆，料多满足",    badge:"早餐"},
+  {n:"鸡蛋灌饼",         spicy:false,cilantro:true, garlic:false,cal:"中",type:"chinese",people:["solo"],         desc:"外脆里香，鸡蛋满满",    badge:"早餐"},
+  {n:"豆浆油条",         spicy:false,cilantro:false,garlic:false,cal:"中",type:"chinese",people:["solo"],         desc:"经典早餐CP，百搭清香",  badge:"早餐"},
+  {n:"包子豆浆",         spicy:false,cilantro:false,garlic:false,cal:"中",type:"chinese",people:["solo"],         desc:"软糯包子配豆香",        badge:"早餐"},
+  /* ---- 地方名吃 ---- */
+  {n:"肉夹馍",           spicy:false,cilantro:true, garlic:true, cal:"高",type:"chinese",people:["solo"],         desc:"白吉馍夹腊汁肉，西安魂",badge:"西北"},
+  {n:"羊肉泡馍",         spicy:false,cilantro:true, garlic:true, cal:"高",type:"chinese",people:["solo","small"], desc:"馍泡羊汤，暖胃驱寒",    badge:"西北"},
+  {n:"烤冷面",           spicy:true, cilantro:true, garlic:false,cal:"中",type:"chinese",people:["solo"],         desc:"东北街头神物，酸甜辣香",badge:"东北"},
+  /* ---- 凉拌 / 粥 ---- */
+  {n:"凉皮",             spicy:true, cilantro:true, garlic:true, cal:"低",type:"chinese",people:["solo"],         desc:"西北凉皮，酸辣爽口",    badge:"西北"},
+  {n:"凉面",             spicy:true, cilantro:true, garlic:true, cal:"中",type:"chinese",people:["solo"],         desc:"麻酱芝香，夏天必备",    badge:"小吃"},
+  {n:"米粉",             spicy:false,cilantro:true, garlic:true, cal:"中",type:"chinese",people:["solo"],         desc:"滑嫩爽口，汤底鲜美",    badge:"面食"},
+  {n:"河粉",             spicy:false,cilantro:true, garlic:true, cal:"中",type:"chinese",people:["solo"],         desc:"宽扁柔韧，广式风味",    badge:"面食"},
+  {n:"粉丝汤",           spicy:false,cilantro:false,garlic:true, cal:"低",type:"chinese",people:["solo"],         desc:"清淡暖胃，简单治愈",    badge:"汤"},
+  {n:"白粥+咸菜",        spicy:false,cilantro:false,garlic:false,cal:"低",type:"chinese",people:["solo"],         desc:"清胃养身，朴实无华",    badge:"粥"},
+  {n:"皮蛋瘦肉粥",       spicy:false,cilantro:false,garlic:true, cal:"低",type:"chinese",people:["solo"],         desc:"绵密顺滑，暖胃养胃",    badge:"粥"},
+  {n:"南瓜粥",           spicy:false,cilantro:false,garlic:false,cal:"低",type:"chinese",people:["solo"],         desc:"甜香暖胃，养生之选",    badge:"粥"},
+  /* ---- 砂锅 / 家常菜 ---- */
+  {n:"砂锅鸡",           spicy:false,cilantro:false,garlic:true, cal:"中",type:"chinese",people:["solo","small"],  desc:"文火慢炖，鸡香四溢",    badge:"中餐"},
+  {n:"砂锅排骨",         spicy:false,cilantro:false,garlic:true, cal:"高",type:"chinese",people:["solo","small"],  desc:"骨酥肉烂，汤汁浓鲜",    badge:"中餐"},
+  {n:"红烧牛腩",         spicy:false,cilantro:false,garlic:true, cal:"高",type:"chinese",people:["solo","small"],  desc:"软烂入味，下饭神菜",    badge:"中餐"},
+  {n:"凉拌黄瓜",         spicy:false,cilantro:false,garlic:false,cal:"低",type:"chinese",people:["solo","small","group"],desc:"清爽脆嫩，开胃清口",badge:"凉菜"},
+  /* ---- 聚餐大菜 ---- */
+  {n:"水煮鱼",           spicy:true, cilantro:true, garlic:true, cal:"中",type:"chinese",people:["small","group"],  desc:"麻辣鲜香，鱼肉嫩滑",    badge:"川菜"},
+  {n:"水煮肉片",         spicy:true, cilantro:true, garlic:true, cal:"高",type:"chinese",people:["small","group"],  desc:"麻辣浓香，肉片嫩滑",    badge:"川菜"},
+  {n:"麻婆豆腐",         spicy:true, cilantro:true, garlic:true, cal:"中",type:"chinese",people:["small","group"],  desc:"麻辣烫嫩，豆腐滑溜",    badge:"川菜"},
+  {n:"回锅肉",           spicy:true, cilantro:false,garlic:true, cal:"高",type:"chinese",people:["small","group"],  desc:"川味经典，肥而不腻",    badge:"川菜"},
+  {n:"辣子鸡",           spicy:true, cilantro:false,garlic:true, cal:"高",type:"chinese",people:["small","group"],  desc:"干香麻辣，鸡块酥脆",    badge:"川菜"},
+  {n:"糖醋里脊",         spicy:false,cilantro:false,garlic:true, cal:"高",type:"chinese",people:["small","group"],  desc:"酸甜可口，外酥里嫩",    badge:"中餐"},
+  {n:"宫保鸡丁",         spicy:true, cilantro:false,garlic:true, cal:"中",type:"chinese",people:["small","group"],  desc:"酸甜微辣，花生酥脆",    badge:"川菜"},
+  {n:"鱼香茄子",         spicy:true, cilantro:false,garlic:true, cal:"中",type:"chinese",people:["small","group"],  desc:"茄子软糯，鱼香味浓",    badge:"川菜"},
+  {n:"地三鲜",           spicy:false,cilantro:false,garlic:true, cal:"中",type:"chinese",people:["small","group"],  desc:"茄子土豆青椒，东北魂",  badge:"东北"},
+  {n:"干煸豆角",         spicy:true, cilantro:false,garlic:true, cal:"中",type:"chinese",people:["small","group"],  desc:"干香焦脆，豆角下饭",    badge:"中餐"},
+  {n:"酸菜鱼",           spicy:true, cilantro:false,garlic:true, cal:"中",type:"chinese",people:["small","group"],  desc:"酸辣开胃，鱼片滑嫩",    badge:"川菜"},
+  {n:"毛血旺",           spicy:true, cilantro:true, garlic:true, cal:"高",type:"chinese",people:["small","group"],  desc:"麻辣鲜烫，料多实惠",    badge:"川菜"},
+  {n:"口水鸡",           spicy:true, cilantro:true, garlic:true, cal:"中",type:"chinese",people:["small","group"],  desc:"麻辣红油，越吃越想吃",  badge:"川菜"},
+  {n:"夫妻肺片",         spicy:true, cilantro:true, garlic:true, cal:"中",type:"chinese",people:["small","group"],  desc:"麻辣浓香，下饭神器",    badge:"川菜"},
+  {n:"红烧肉",           spicy:false,cilantro:false,garlic:true, cal:"高",type:"chinese",people:["small","group"],  desc:"浓油赤酱，入口即化",    badge:"中餐"},
+  {n:"烤鸭",             spicy:false,cilantro:true, garlic:false,cal:"高",type:"chinese",people:["small","group"],  desc:"皮酥肉嫩，薄饼卷食",    badge:"北京"},
+  {n:"干锅肥肠",         spicy:true, cilantro:false,garlic:true, cal:"高",type:"chinese",people:["small","group"],  desc:"肥肠软糯，干香微辣",    badge:"川菜"},
+  {n:"麻辣香锅（重辣）", spicy:true, cilantro:true, garlic:true, cal:"高",type:"chinese",people:["small","group"],  desc:"麻辣到飙泪，过瘾！",    badge:"小吃"},
+  /* ---- 火锅烧烤聚餐 ---- */
+  {n:"火锅",             spicy:true, cilantro:true, garlic:true, cal:"高",type:"chinese",people:["small","group"],  desc:"涮啥都香，聚餐必选",    badge:"聚餐"},
+  {n:"海底捞",           spicy:true, cilantro:true, garlic:true, cal:"高",type:"chinese",people:["small","group"],  desc:"服务一流，锅底随你选",  badge:"聚餐"},
+  {n:"串串香",           spicy:true, cilantro:true, garlic:true, cal:"中",type:"chinese",people:["small","group"],  desc:"签签都是命运的选择",    badge:"聚餐"},
+  {n:"烧烤",             spicy:true, cilantro:true, garlic:true, cal:"高",type:"chinese",people:["small","group"],  desc:"烟火气十足，撸串快乐",  badge:"聚餐"},
+  {n:"烤鱼",             spicy:true, cilantro:true, garlic:true, cal:"中",type:"chinese",people:["small","group"],  desc:"江湖烤鱼，香辣鲜嫩",    badge:"聚餐"},
+  {n:"干锅",             spicy:true, cilantro:false,garlic:true, cal:"高",type:"chinese",people:["small","group"],  desc:"干香麻辣，越煮越香",    badge:"聚餐"},
+  {n:"川菜馆",           spicy:true, cilantro:true, garlic:true, cal:"高",type:"chinese",people:["small","group"],  desc:"麻辣鲜香，川人最懂吃",  badge:"聚餐"},
+  {n:"湘菜馆",           spicy:true, cilantro:false,garlic:true, cal:"高",type:"chinese",people:["small","group"],  desc:"辣得霸道，湖南人的骄傲",badge:"聚餐"},
+  {n:"东北菜",           spicy:false,cilantro:false,garlic:true, cal:"高",type:"chinese",people:["small","group"],  desc:"量大实惠，乱炖天下",    badge:"聚餐"},
+  {n:"本帮菜",           spicy:false,cilantro:false,garlic:true, cal:"高",type:"chinese",people:["small","group"],  desc:"浓油赤酱，上海味道",    badge:"聚餐"},
+  {n:"粤菜",             spicy:false,cilantro:false,garlic:true, cal:"中",type:"chinese",people:["small","group"],  desc:"清鲜本味，食材为王",    badge:"聚餐"},
+  {n:"自助餐",           spicy:false,cilantro:false,garlic:false,cal:"高",type:"both",   people:["small","group"],  desc:"随心所欲，吃到扶墙",    badge:"聚餐"},
+  {n:"韩式烤肉",         spicy:false,cilantro:false,garlic:true, cal:"高",type:"western",people:["small","group"],  desc:"烤香四溢，包生菜最好吃",badge:"韩餐"},
+  {n:"烤肉",             spicy:false,cilantro:false,garlic:true, cal:"高",type:"both",   people:["small","group"],  desc:"炭火烤肉，香气四溢",    badge:"聚餐"},
+  /* ---- 西餐 / 日韩 / 东南亚 ---- */
+  {n:"汉堡",             spicy:false,cilantro:false,garlic:false,cal:"高",type:"western",people:["solo"],           desc:"大口满足，经典美式",    badge:"西餐"},
+  {n:"双层汉堡",         spicy:false,cilantro:false,garlic:false,cal:"高",type:"western",people:["solo"],           desc:"双层肉饼，热量双倍快乐",badge:"西餐"},
+  {n:"炸鸡",             spicy:false,cilantro:false,garlic:false,cal:"高",type:"western",people:["solo","small"],   desc:"外酥里嫩，永远的神",    badge:"西餐"},
+  {n:"韩式炸鸡",         spicy:true, cilantro:false,garlic:true, cal:"高",type:"western",people:["solo","small"],   desc:"甜辣酱汁，越啃越香",    badge:"韩餐"},
+  {n:"炸猪排",           spicy:false,cilantro:false,garlic:false,cal:"高",type:"western",people:["solo"],           desc:"外酥里嫩，配酱一绝",    badge:"日餐"},
+  {n:"薯条",             spicy:false,cilantro:false,garlic:false,cal:"高",type:"western",people:["solo"],           desc:"金黄酥脆，快乐肥宅",    badge:"西餐"},
+  {n:"鸡块",             spicy:false,cilantro:false,garlic:false,cal:"高",type:"western",people:["solo"],           desc:"一口一个，停不下来",    badge:"西餐"},
+  {n:"披萨",             spicy:false,cilantro:false,garlic:false,cal:"高",type:"western",people:["solo","small"],   desc:"芝士拉丝，香气四溢",    badge:"西餐"},
+  {n:"芝士披萨",         spicy:false,cilantro:false,garlic:false,cal:"高",type:"western",people:["solo","small"],   desc:"芝士多多，拉丝满足",    badge:"西餐"},
+  {n:"意大利面",         spicy:false,cilantro:false,garlic:false,cal:"中",type:"western",people:["solo"],           desc:"Q弹筋道，酱香浓郁",     badge:"西餐"},
+  {n:"奶油意面",         spicy:false,cilantro:false,garlic:false,cal:"高",type:"western",people:["solo"],           desc:"奶香浓郁，罪恶快乐",    badge:"西餐"},
+  {n:"番茄肉酱意面",     spicy:false,cilantro:false,garlic:true, cal:"中",type:"western",people:["solo"],           desc:"经典番茄肉酱，简单美味",badge:"西餐"},
+  {n:"牛排",             spicy:false,cilantro:false,garlic:false,cal:"高",type:"western",people:["solo","small"],   desc:"鲜嫩多汁，高级享受",    badge:"精致"},
+  {n:"沙拉",             spicy:false,cilantro:false,garlic:false,cal:"低",type:"western",people:["solo"],           desc:"新鲜蔬果，清爽健康",    badge:"轻食"},
+  {n:"三明治",           spicy:false,cilantro:false,garlic:false,cal:"中",type:"western",people:["solo"],           desc:"快手饱腹，营养均衡",    badge:"轻食"},
+  {n:"帕尼尼",           spicy:false,cilantro:false,garlic:false,cal:"中",type:"western",people:["solo"],           desc:"烤压三明治，香脆满足",  badge:"西餐"},
+  {n:"热狗",             spicy:false,cilantro:false,garlic:false,cal:"中",type:"western",people:["solo"],           desc:"面包夹肠，街头快食",    badge:"西餐"},
+  {n:"芝士焗饭",         spicy:false,cilantro:false,garlic:false,cal:"高",type:"western",people:["solo"],           desc:"芝士厚厚，焗出金黄",    badge:"西餐"},
+  {n:"焗土豆",           spicy:false,cilantro:false,garlic:false,cal:"中",type:"western",people:["solo"],           desc:"奶酪融化，土豆软糯",    badge:"西餐"},
+  {n:"寿司",             spicy:false,cilantro:false,garlic:false,cal:"中",type:"western",people:["solo","small"],   desc:"新鲜精致，料理之道",    badge:"日餐"},
+  {n:"手卷",             spicy:false,cilantro:false,garlic:false,cal:"中",type:"western",people:["solo"],           desc:"一卷在手，料足鲜美",    badge:"日餐"},
+  {n:"便当",             spicy:false,cilantro:false,garlic:false,cal:"中",type:"western",people:["solo"],           desc:"均衡营养，随时打开",    badge:"日餐"},
+  {n:"日式拉面",         spicy:false,cilantro:false,garlic:true, cal:"高",type:"western",people:["solo"],           desc:"汤浓面弹，暖胃满足",    badge:"日餐"},
+  {n:"乌冬面",           spicy:false,cilantro:false,garlic:true, cal:"中",type:"western",people:["solo"],           desc:"粗软弹牙，汤底鲜甜",    badge:"日餐"},
+  {n:"咖喱饭",           spicy:true, cilantro:false,garlic:true, cal:"高",type:"western",people:["solo"],           desc:"浓郁甜辣，土豆软烂",    badge:"日餐"},
+  {n:"日式咖喱",         spicy:true, cilantro:false,garlic:true, cal:"高",type:"western",people:["solo"],           desc:"甜辣醇厚，配猪排一绝",  badge:"日餐"},
+  {n:"泰式炒河粉",       spicy:true, cilantro:true, garlic:true, cal:"中",type:"western",people:["solo"],           desc:"鱼露酸甜，泰式风情",    badge:"泰餐"},
+  {n:"冬阴功汤",         spicy:true, cilantro:true, garlic:true, cal:"低",type:"western",people:["solo","small"],   desc:"酸辣鲜香，泰国灵魂",    badge:"泰餐"},
+  {n:"越南河粉",         spicy:false,cilantro:true, garlic:true, cal:"低",type:"western",people:["solo"],           desc:"鲜汤清爽，香草满溢",    badge:"越南"},
+  {n:"墨西哥卷",         spicy:true, cilantro:true, garlic:false,cal:"高",type:"western",people:["solo"],           desc:"料足味辣，一口满足",    badge:"西餐"},
+  {n:"taco",             spicy:true, cilantro:true, garlic:false,cal:"中",type:"western",people:["solo"],           desc:"墨西哥街头，一口香辣",  badge:"西餐"},
+  {n:"鸡肉卷",           spicy:false,cilantro:false,garlic:false,cal:"中",type:"western",people:["solo"],           desc:"软饼包鸡，简单满足",    badge:"轻食"},
+  {n:"卷饼",             spicy:false,cilantro:false,garlic:false,cal:"中",type:"western",people:["solo"],           desc:"百搭馅料，随手一卷",    badge:"轻食"},
+  {n:"能量碗",           spicy:false,cilantro:false,garlic:false,cal:"低",type:"western",people:["solo"],           desc:"谷物蔬菜蛋白，均衡满满",badge:"轻食"},
+  /* ---- 轻食 / 健身 ---- */
+  {n:"鸡胸肉沙拉",       spicy:false,cilantro:false,garlic:false,cal:"低",type:"western",people:["solo"],           desc:"减脂首选，蛋白丰富",    badge:"健身"},
+  {n:"蔬菜沙拉",         spicy:false,cilantro:false,garlic:false,cal:"低",type:"western",people:["solo"],           desc:"清爽低卡，健康第一",    badge:"轻食"},
+  {n:"水果沙拉",         spicy:false,cilantro:false,garlic:false,cal:"低",type:"both",   people:["solo"],           desc:"清甜多汁，维C满满",     badge:"轻食"},
+  {n:"水煮鸡胸肉",       spicy:false,cilantro:false,garlic:false,cal:"低",type:"both",   people:["solo"],           desc:"高蛋白低脂，健身必备",  badge:"健身"},
+  {n:"水煮虾",           spicy:false,cilantro:false,garlic:false,cal:"低",type:"both",   people:["solo"],           desc:"鲜甜弹牙，清爽无负担",  badge:"健身"},
+  {n:"清蒸鱼",           spicy:false,cilantro:false,garlic:true, cal:"低",type:"chinese",people:["solo","small"],   desc:"鲜嫩清香，原汁原味",    badge:"清淡"},
+  {n:"蒸鸡蛋",           spicy:false,cilantro:false,garlic:false,cal:"低",type:"chinese",people:["solo"],           desc:"嫩滑如豆腐，简单养胃",  badge:"清淡"},
+  {n:"凉拌西兰花",       spicy:false,cilantro:false,garlic:true, cal:"低",type:"chinese",people:["solo","small"],   desc:"清脆鲜嫩，蒜香提味",    badge:"凉菜"},
+  {n:"凉拌鸡丝",         spicy:false,cilantro:true, garlic:true, cal:"低",type:"chinese",people:["solo","small"],   desc:"清爽鲜嫩，麻酱提香",    badge:"凉菜"},
+  {n:"凉拌豆腐",         spicy:false,cilantro:true, garlic:true, cal:"低",type:"chinese",people:["solo","small"],   desc:"嫩滑豆腐，酱香开胃",    badge:"凉菜"},
+  {n:"杂粮饭",           spicy:false,cilantro:false,garlic:false,cal:"低",type:"chinese",people:["solo"],           desc:"粗粮搭配，饱腹耐饿",    badge:"健身"},
+  {n:"糙米饭",           spicy:false,cilantro:false,garlic:false,cal:"低",type:"chinese",people:["solo"],           desc:"膳食纤维丰富，减脂神器",badge:"健身"},
+  {n:"燕麦粥",           spicy:false,cilantro:false,garlic:false,cal:"低",type:"both",   people:["solo"],           desc:"饱腹低卡，早餐之选",    badge:"健身"},
+  {n:"全麦面包",         spicy:false,cilantro:false,garlic:false,cal:"低",type:"western",people:["solo"],           desc:"粗粮香气，简单健康",    badge:"健身"},
+  {n:"低脂酸奶",         spicy:false,cilantro:false,garlic:false,cal:"低",type:"western",people:["solo"],           desc:"酸甜清爽，肠胃友好",    badge:"健身"},
+  {n:"番茄鸡蛋汤",       spicy:false,cilantro:false,garlic:false,cal:"低",type:"chinese",people:["solo","small"],   desc:"酸甜开胃，家常暖汤",    badge:"汤"},
+  {n:"紫菜蛋花汤",       spicy:false,cilantro:false,garlic:false,cal:"低",type:"chinese",people:["solo","small"],   desc:"鲜美简单，暖胃一碗",    badge:"汤"},
+  {n:"冬瓜汤",           spicy:false,cilantro:false,garlic:true, cal:"低",type:"chinese",people:["solo","small"],   desc:"清淡解腻，夏天最爱",    badge:"汤"},
+  {n:"玉米",             spicy:false,cilantro:false,garlic:false,cal:"低",type:"both",   people:["solo"],           desc:"天然甜蜜，清香软糯",    badge:"小食"},
+  {n:"红薯",             spicy:false,cilantro:false,garlic:false,cal:"低",type:"both",   people:["solo"],           desc:"甜蜜暖胃，街头满足",    badge:"小食"},
+  {n:"轻食便当",         spicy:false,cilantro:false,garlic:false,cal:"低",type:"both",   people:["solo"],           desc:"精心搭配，吃好又吃少",  badge:"轻食"},
+  {n:"poke bowl",        spicy:false,cilantro:false,garlic:false,cal:"低",type:"western",people:["solo"],           desc:"夏威夷碗，清爽又好看",  badge:"轻食"},
+  {n:"蔬菜卷",           spicy:false,cilantro:false,garlic:false,cal:"低",type:"western",people:["solo"],           desc:"清爽低卡，健康满足",    badge:"轻食"},
+  {n:"鸡肉卷（低脂）",   spicy:false,cilantro:false,garlic:false,cal:"低",type:"western",people:["solo"],           desc:"高蛋白少油，减脂首选",  badge:"健身"},
+  /* ---- 宵夜 / 零食 ---- */
+  {n:"炸串",             spicy:true, cilantro:true, garlic:true, cal:"高",type:"chinese",people:["solo","small"],   desc:"街头撸串，香辣过瘾",    badge:"小吃"},
+  {n:"甜甜圈",           spicy:false,cilantro:false,garlic:false,cal:"高",type:"western",people:["solo"],           desc:"甜蜜圈圈，解压必备",    badge:"甜食"},
+  {n:"蛋糕",             spicy:false,cilantro:false,garlic:false,cal:"高",type:"western",people:["solo","small"],   desc:"奶油绵密，甜蜜治愈",    badge:"甜食"},
+  {n:"奶茶",             spicy:false,cilantro:false,garlic:false,cal:"高",type:"both",   people:["solo"],           desc:"快乐水，快乐的源泉",    badge:"饮品"},
+  {n:"冰淇淋",           spicy:false,cilantro:false,garlic:false,cal:"高",type:"western",people:["solo"],           desc:"冰凉甜蜜，夏日救星",    badge:"甜食"},
+  {n:"可乐",             spicy:false,cilantro:false,garlic:false,cal:"高",type:"western",people:["solo"],           desc:"肥宅快乐水，快乐加倍",  badge:"饮品"},
+  {n:"辣条",             spicy:true, cilantro:false,garlic:false,cal:"高",type:"chinese",people:["solo"],           desc:"童年记忆，越辣越上头",  badge:"零食"},
+  {n:"薯片",             spicy:false,cilantro:false,garlic:false,cal:"高",type:"western",people:["solo"],           desc:"咔滋咔滋，停不下来",    badge:"零食"},
+  {n:"炸年糕",           spicy:false,cilantro:false,garlic:false,cal:"高",type:"chinese",people:["solo"],           desc:"外酥内糯，甜蜜软香",    badge:"小吃"},
+  {n:"关东煮",           spicy:false,cilantro:false,garlic:false,cal:"低",type:"both",   people:["solo"],           desc:"便利店暖心，热乎乎的汤",badge:"小食"},
+  {n:"泡面加蛋加肠",     spicy:true, cilantro:false,garlic:false,cal:"高",type:"both",   people:["solo"],           desc:"宿舍深夜神器，简单快乐",badge:"宿舍"},
+];
+
+/* ===================================================
+   STATE
+=================================================== */
+let curPeople = null;
+const prefs   = new Set();
+let rolling   = false;
+
+/* ===================================================
+   FILTER
+=================================================== */
+function getPool() {
+  return F.filter(f => {
+    if (curPeople && !f.people.includes(curPeople)) return false;
+    if (prefs.has('diet')        && f.cal === '高')    return false;
+    if (prefs.has('luxury')      && f.cal === '低')    return false;
+    if (prefs.has('no_cilantro') && f.cilantro)        return false;
+    if (prefs.has('spicy')       && !f.spicy)          return false;
+    if (prefs.has('no_spicy')    && f.spicy)           return false;
+    if (prefs.has('no_garlic')   && f.garlic)          return false;
+    if (prefs.has('heavy')       && f.cal === '低')    return false;
+    if (prefs.has('light')       && f.cal === '高')    return false;
+    if (prefs.has('chinese') && !prefs.has('western') && f.type === 'western') return false;
+    if (prefs.has('western') && !prefs.has('chinese') && f.type === 'chinese') return false;
+    return true;
+  });
+}
+
+/* ===================================================
+   HANDLERS
+=================================================== */
+function setPeople(el) {
+  const k = el.dataset.key;
+  if (curPeople === k) {
+    curPeople = null;
+    el.classList.remove('active');
+  } else {
+    document.querySelectorAll('.p-card').forEach(x => x.classList.remove('active'));
+    curPeople = k;
+    el.classList.add('active');
+  }
+  clearResult();
+  updateCount();
+}
+
+function toggleTag(el) {
+  const k = el.dataset.key;
+  if (prefs.has(k)) { prefs.delete(k); el.classList.remove('active'); }
+  else              { prefs.add(k);    el.classList.add('active');    }
+  clearResult();
+  updateCount();
+}
+
+function updateCount() {
+  document.getElementById('pool-count').textContent = getPool().length + ' 种';
+}
+
+function clearResult() {
+  document.getElementById('slot-text').innerHTML = '<span class="slot-placeholder">· · ·</span>';
+  document.getElementById('result-reveal').classList.remove('show');
+  document.getElementById('btn-again').classList.remove('show');
+  document.getElementById('empty-tip').textContent = '';
+}
+
+/* ===================================================
+   ROLL ANIMATION
+=================================================== */
+function startRoll() {
+  if (rolling) return;
+  const pool = getPool();
+  if (pool.length === 0) {
+    document.getElementById('empty-tip').textContent = '筛选条件太严格了，暂无符合的食物，请调整偏好试试～';
+    return;
+  }
+  document.getElementById('empty-tip').textContent = '';
+  document.getElementById('result-reveal').classList.remove('show');
+  document.getElementById('btn-again').classList.remove('show');
+  rolling = true;
+
+  const chosen = pool[Math.floor(Math.random() * pool.length)];
+  const el     = document.getElementById('slot-text');
+  const names  = pool.map(f => f.n);
+  let ticks = 0, total = 34;
+
+  function tick() {
+    el.textContent = names[Math.floor(Math.random() * names.length)];
+    ticks++;
+    if (ticks < total) {
+      const delay = ticks < 22 ? 48 : 48 + (ticks - 22) * 28;
+      setTimeout(tick, delay);
+    } else {
+      el.textContent = chosen.n;
+      rolling = false;
+      document.getElementById('rc-name').textContent  = chosen.n;
+      document.getElementById('rc-desc').textContent  = chosen.desc;
+      document.getElementById('rc-badge').textContent = chosen.badge;
+      document.getElementById('result-reveal').classList.add('show');
+      document.getElementById('btn-again').classList.add('show');
+    }
+  }
+  tick();
+}
+
+/* ===================================================
+   INIT
+=================================================== */
+document.getElementById('total-count').textContent = F.length;
+updateCount();
+</script>
+
+</body>
+</html>
